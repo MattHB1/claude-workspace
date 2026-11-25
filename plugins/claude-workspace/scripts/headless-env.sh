@@ -34,8 +34,14 @@ case "$retries" in 0 | 1) ;; *) retries=1 ;; esac
 if [ "${#minutes}" -gt 9 ] || [ "${#tasks}" -gt 9 ]; then
   echo "ERROR: invalid_bound"; exit 1
 fi
+# Draft unless WORKSPACE_PR_DRAFT is exactly 0, matching the documented default.
+pr_draft=1
+case "${WORKSPACE_PR_DRAFT:-}" in
+  0) pr_draft=0 ;;
+esac
 echo "HEADLESS=1"
 echo "TICKET=$ticket"
 echo "MAX_MINUTES=$minutes"
 echo "MAX_IMPL_RETRIES=$retries"
 echo "MAX_TASKS=$tasks"
+echo "PR_DRAFT=$pr_draft"

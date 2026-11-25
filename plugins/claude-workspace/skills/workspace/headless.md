@@ -6,7 +6,7 @@ Load this file when Step 0 runs `headless-env.sh` and it prints `HEADLESS=1`. Do
 
 ## Step 0
 
-1. Run `bash "<base>/../../scripts/headless-env.sh"`. Read its output. Do not parse env yourself. Output is `KEY=value` lines (`HEADLESS`, `TICKET`, `MAX_MINUTES`, `MAX_IMPL_RETRIES`, `MAX_TASKS`) or one `ERROR: <code>` line. On `ERROR`, it is a pre-pick failure (below).
+1. Run `bash "<base>/../../scripts/headless-env.sh"`. Read its output. Do not parse env yourself. Output is `KEY=value` lines (`HEADLESS`, `TICKET`, `MAX_MINUTES`, `MAX_IMPL_RETRIES`, `MAX_TASKS`, `PR_DRAFT`) or one `ERROR: <code>` line. On `ERROR`, it is a pre-pick failure (below).
 2. If the id in the prompt differs from `TICKET`, fail with `ticket_mismatch`. A `--headless` flag is a hint only. A flag without the env var runs interactively.
 3. Run `bash "<base>/../../scripts/headless-preflight.sh" "<root>"`. Read its output: `OK` or `ERROR: <code>`. On `ERROR`, it is a pre-pick failure.
 4. Do the initiative pick by ticket id. Show no list. Wait for no choice. The slug is the ticket id. Slug in `initiatives.md`: Switch (resume). Slug not there: Create.
@@ -49,7 +49,7 @@ An environment stop is any stop in the table that names an environment fault (si
 
 - Merge check: `n`. Remove nothing.
 - Push: `y`. Run `git push` for the run branch.
-- PR: `y`. Run `gh pr create` with the `## Decisions` body and a `Headless run` footer. Open it as a draft. Set `WORKSPACE_PR_DRAFT=0` to open it ready. A `gh` failure: `failed` `pr_failed`.
+- PR: `y`. Run `gh pr create` with the `## Decisions` body and a `Headless run` footer. Read `PR_DRAFT` from the `headless-env.sh` output; do not parse `WORKSPACE_PR_DRAFT` yourself. Open it as a draft when `PR_DRAFT` is `1`. Open it ready when `PR_DRAFT` is `0` (set `WORKSPACE_PR_DRAFT=0`). A `gh` failure: `failed` `pr_failed`.
 - Tracker write-back: `y` when `tracker-states` exists. Without a mapping, skip the write and add `tracker_mapping_missing` to `notes`. Never guess state names. This code is a note, not a failure. No tracker tool: skip silently.
 
 ## Blocked stop

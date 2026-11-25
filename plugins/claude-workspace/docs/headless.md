@@ -14,7 +14,9 @@ With `WORKSPACE_HEADLESS` unset, the skill behaves as in the interactive workflo
 | `WORKSPACE_MAX_MINUTES` | 60 | Time bound. A breach gives `failed` (`time_limit`). |
 | `WORKSPACE_MAX_IMPL_RETRIES` | 1 | Build retries. The range is 0 to 1. A higher value becomes 1. A breach gives `failed` (`build_check_failed`). |
 | `WORKSPACE_MAX_TASKS` | 10 | Task limit. More tasks after planning gives `failed` (`task_limit`). |
-| `WORKSPACE_PR_DRAFT` | on | The PR opens as a draft. Set to `0` for a normal PR. |
+| `WORKSPACE_PR_DRAFT` | on | The PR opens as a draft. Set to `0` for a normal PR. The skill does not read this variable itself. `headless-env.sh` prints `PR_DRAFT=0` or `PR_DRAFT=1` (default `1` when unset). |
+
+The skill reads these through `headless-env.sh`. It does not parse the environment itself.
 
 A bound that is not a number, or is negative, gives `failed` (`invalid_bound`). A missing `WORKSPACE_TICKET` gives `failed` (`no_ticket`).
 
